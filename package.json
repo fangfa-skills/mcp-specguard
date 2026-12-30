@@ -1,0 +1,37 @@
+{
+  "name": "mcp-specguard",
+  "version": "0.4.0",
+  "description": "Zero-dependency CLI & GitHub Actions PR gate for MCP 2026-07-28 compatibility, token budgets, cross-client silent-drop checks, tool-poisoning hygiene, live stdio/HTTP server probing, spec update checks, and official JSON Schema validation.",
+  "main": "lib/analyzer.js",
+  "bin": {
+    "mcp-specguard": "./bin/mcp-specguard.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "audit:example": "node bin/mcp-specguard.js audit examples/patched-tools.json --format text",
+    "audit:live": "node bin/mcp-specguard.js audit --stdio \"node examples/mock-server.js\" --format text",
+    "audit:schema": "node bin/mcp-specguard.js audit examples/patched-tools.json --schema schema/2026-07-28/schema.json",
+    "check-updates": "node bin/mcp-specguard.js check-updates"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "2026-07-28",
+    "linter",
+    "ci",
+    "github-actions",
+    "token-budget",
+    "security",
+    "live-probe",
+    "json-schema"
+  ],
+  "license": "MIT",
+  "author": "hjc",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fangfa-skills/mcp-specguard.git"
+  }
+}
