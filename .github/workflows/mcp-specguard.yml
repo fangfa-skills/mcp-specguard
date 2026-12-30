@@ -1,0 +1,32 @@
+name: MCP SpecGuard CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run test suite
+        run: node --test
+      - name: Audit patched example schema
+        run: |
+          node bin/mcp-specguard.js audit examples/patched-tools.json \
+            --spec 2026-07-28 \
+            --schema schema/2026-07-28/schema.json \
+            --max-tokens 15000 \
+            --check-clients claude-code,codex \
+            --fail-on error,security \
+            --format markdown >> "$GITHUB_STEP_SUMMARY"
+      - name: Audit live stdio demo server
+        run: |
+          node bin/mcp-specguard.js audit --stdio "node examples/mock-server.js" \
+            --spec 2026-07-28 \
+            --check-clients claude-code,codex \
+            --fail-on error,security \
+            --format markdown >> "$GITHUB_STEP_SUMMARY"
