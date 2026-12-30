@@ -1,0 +1,68 @@
+{
+  "protocolVersion": "2026-07-28",
+  "jsonrpc": "2.0",
+  "headers": {},
+  "sampleError": {
+    "code": -32602,
+    "message": "Resource not found in session sess_9f8a7b6c5d.",
+    "data": {
+      "errorCode": "RESOURCE_NOT_FOUND",
+      "retryable": false,
+      "details": {}
+    }
+  },
+  "result": {
+    "tools": [
+      {
+        "name": "crm_contacts_upsert_lead_and_sync_external_pipeline_record_with_",
+        "description": "Creates or updates a CRM lead.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "email": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "email"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false
+        },
+        "outputSchema": {
+          "type": "object"
+        }
+      },
+      {
+        "name": "tickets_list_open",
+        "description": "Lists open support tickets assigned to the current team queue.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "open",
+                "pending",
+                "escalated"
+              ]
+            }
+          }
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false
+        },
+        "outputSchema": {
+          "type": "object"
+        }
+      }
+    ],
+    "resultType": "complete",
+    "ttlMs": 60000,
+    "cacheScope": "private"
+  }
+}
